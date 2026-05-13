@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scent Connection DXB — Fragrance Catalogue</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5A3;
+    --dark: #0D0D0D;
+    --dark-mid: #1A1A1A;
+    --dark-card: #161616;
+    --dark-border: #2A2A2A;
+    --text-main: #F0EDE8;
+    --text-muted: #8A8480;
+    --text-dim: #5A5652;
+    --men: #4A90D9;
+    --women: #E8729A;
+    --unisex: #7BC67E;
+    --special: #B07BFF;
+    --offer-bg: #1E1800;
+    --offer-border: #C9A96E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text-main);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(180deg, #0D0D0D 0%, #111108 100%);
+    border-bottom: 1px solid var(--dark-border);
+    padding: 28px 40px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+
+  .logo span {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.9rem;
+    display: block;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+  }
+
+  .cart-btn {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 22px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+  }
+
+  .cart-btn:hover { background: var(--gold); color: var(--dark); }
+
+  .cart-count {
+    background: var(--gold);
+    color: var(--dark);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  /* OFFER BANNER */
+  .offer-banner {
+    background: var(--offer-bg);
+    border-bottom: 1px solid var(--offer-border);
+    padding: 12px 40px;
+    text-align: center;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    color: var(--gold-light);
+  }
+
+  .offer-banner strong { color: var(--gold); font-weight: 600; }
+
+  /* HERO */
+  .hero {
+    padding: 60px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 300px;
+    background: radial-gradient(ellipse at center, rgba(201,169,110,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: var(--text-main);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 em { color: var(--gold); font-style: italic; }
+
+  .hero p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 36px;
+  }
+
+  /* FILTERS */
+  .filters-wrap {
+    padding: 0 40px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    min-width: 80px;
+  }
+
+  .filter-btn {
+    background: transparent;
+    border: 1px solid var(--dark-border);
+    color: var(--text-muted);
+    padding: 7px 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.18s;
+  }
+
+  .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  .filter-btn.active-cat-all { border-color: var(--gold); color: var(--gold); background: rgba(201,169,110,0.08); }
+  .filter-btn.active-cat-M { border-color: var(--men); color: var(--men); background: rgba(74,144,217,0.08); }
+  .filter-btn.active-cat-F { border-color: var(--women); color: var(--women); background: rgba(232,114,154,0.08); }
+  .filter-btn.active-cat-U { border-color: var(--unisex); color: var(--unisex); background: rgba(123,198,126,0.08); }
+  .filter-btn.active-cat-S { border-color: var(--special); color: var(--special); background: rgba(176,123,255,0.08); }
+  .filter-btn.active-occ { border-color: var(--gold-light); color: var(--gold-light); background: rgba(232,213,163,0.08); }
+
+  /* GRID */
+  .section-title {
+    padding: 0 40px 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--dark-border);
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-title .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .catalogue-section { padding: 0 40px 50px; }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  /* CARD */
+  .product-card {
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: 4px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .product-card:hover { border-color: #3A3A3A; transform: translateY(-2px); }
+  .product-card:hover::before { opacity: 1; }
+
+  .card-men::before { background: var(--men); }
+  .card-women::before { background: var(--women); }
+  .card-unisex::before { background: var(--unisex); }
+  .card-special::before { background: var(--special); }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .product-code {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  .badge-M { background: rgba(74,144,217,0.15); color: var(--men); border: 1px solid rgba(74,144,217,0.3); }
+  .badge-F { background: rgba(232,114,154,0.15); color: var(--women); border: 1px solid rgba(232,114,154,0.3); }
+  .badge-U { background: rgba(123,198,126,0.15); color: var(--unisex); border: 1px solid rgba(123,198,126,0.3); }
+  .badge-S { background: rgba(176,123,255,0.15); color: var(--special); border: 1px solid rgba(176,123,255,0.3); }
+
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--text-main);
+    line-height: 1.2;
+  }
+
+  .product-inspired {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .product-inspired span {
+    color: var(--text-muted);
+  }
+
+  .occasion-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .occ-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 2px;
+    border: 1px solid var(--dark-border);
+    color: var(--text-dim);
+  }
+
+  .add-btn {
+    margin-top: auto;
+    background: transparent;
+    border: 1px solid var(--dark-border);
+    color: var(--text-muted);
+    padding: 9px 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    width: 100%;
+    transition: all 0.18s;
+  }
+
+  .add-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,169,110,0.06); }
+  .add-btn.in-cart { border-color: var(--gold); color: var(--gold); background: rgba(201,169,110,0.1); }
+
+  .product-card.hidden { display: none; }
+
+  /* SPECIAL NOTE */
+  .special-note {
+    font-size: 0.7rem;
+    color: var(--special);
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+  }
+
+  /* CART PANEL */
+  .cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-panel {
+    position: fixed;
+    right: 0; top: 0; bottom: 0;
+    width: 420px;
+    background: #111;
+    border-left: 1px solid var(--dark-border);
+    z-index: 201;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .cart-panel.open { transform: translateX(0); }
+
+  .cart-header {
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid var(--dark-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cart-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+
+  .close-btn {
+    background: none; border: none;
+    color: var(--text-muted); cursor: pointer;
+    font-size: 1.4rem; line-height: 1;
+    transition: color 0.15s;
+  }
+  .close-btn:hover { color: var(--text-main); }
+
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .cart-items::-webkit-scrollbar { width: 4px; }
+  .cart-items::-webkit-scrollbar-track { background: transparent; }
+  .cart-items::-webkit-scrollbar-thumb { background: var(--dark-border); border-radius: 2px; }
+
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: 3px;
+  }
+
+  .cart-item-info { flex: 1; }
+
+  .cart-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--text-main);
+  }
+
+  .cart-item-sub {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .cart-item-free {
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .cart-item-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cart-item-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    text-align: right;
+    min-width: 60px;
+  }
+
+  .cart-item-price .struck {
+    text-decoration: line-through;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    display: block;
+  }
+
+  .remove-item {
+    background: none; border: none;
+    color: var(--text-dim); cursor: pointer;
+    font-size: 1rem; transition: color 0.15s;
+  }
+  .remove-item:hover { color: #E87272; }
+
+  .cart-footer {
+    padding: 20px 28px 28px;
+    border-top: 1px solid var(--dark-border);
+  }
+
+  .cart-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .summary-row.total {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--text-main);
+    border-top: 1px solid var(--dark-border);
+    padding-top: 10px;
+    margin-top: 4px;
+  }
+
+  .summary-row.savings { color: var(--gold); }
+
+  .offer-notice {
+    background: var(--offer-bg);
+    border: 1px solid rgba(201,169,110,0.3);
+    border-radius: 3px;
+    padding: 10px 14px;
+    font-size: 0.72rem;
+    color: var(--gold-light);
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .whatsapp-btn {
+    width: 100%;
+    background: #25D366;
+    border: none;
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.18s;
+  }
+
+  .whatsapp-btn:hover { background: #1ebe5a; }
+
+  .cart-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-dim);
+  }
+
+  .cart-empty p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+
+  .cart-empty small { font-size: 0.75rem; letter-spacing: 0.1em; }
+
+  /* QTY CONTROLS */
+  .qty-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .qty-btn {
+    background: var(--dark-border);
+    border: none;
+    color: var(--text-main);
+    width: 24px; height: 24px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+
+  .qty-btn:hover { background: var(--gold); color: var(--dark); }
+
+  .qty-num {
+    font-size: 0.85rem;
+    color: var(--text-main);
+    min-width: 16px;
+    text-align: center;
+  }
+
+  /* NO RESULTS */
+  .no-results {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-dim);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    header { padding: 18px 20px; }
+    .hero { padding: 40px 20px 30px; }
+    .hero h1 { font-size: 2rem; }
+    .filters-wrap { padding: 0 20px 30px; }
+    .catalogue-section { padding: 0 20px 40px; }
+    .section-title { padding: 0 20px 16px; }
+    .offer-banner { padding: 10px 20px; font-size: 0.75rem; }
+    .cart-panel { width: 100%; }
+    .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    Scent Connection
+    <span>Dubai · Fragrance Catalogue</span>
+  </div>
+  <button class="cart-btn" onclick="toggleCart()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+    Cart
+    <div class="cart-count" id="cartCount">0</div>
+  </button>
+</header>
+
+<!-- OFFER BANNER -->
+<div class="offer-banner">
+  ✦ &nbsp;<strong>Buy 2, Get 1 Free</strong> — Mix &amp; match any Men, Women, or Unisex fragrances &nbsp;·&nbsp; Each bottle <strong>AED 75</strong> &nbsp;✦
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Find Your <em>Signature</em><br>Scent</h1>
+  <p>French-crafted · Dubai-made · 60+ fragrances</p>
+</div>
+
+<!-- FILTERS -->
+<div class="filters-wrap">
+  <div class="filter-row">
+    <span class="filter-label">Category</span>
+    <button class="filter-btn active-cat-all" data-cat="all" onclick="filterCat(this)">All</button>
+    <button class="filter-btn" data-cat="M" onclick="filterCat(this)">Men</button>
+    <button class="filter-btn" data-cat="F" onclick="filterCat(this)">Women</button>
+    <button class="filter-btn" data-cat="U" onclick="filterCat(this)">Unisex</button>
+    <button class="filter-btn" data-cat="S" onclick="filterCat(this)">Special Creations</button>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">Occasion</span>
+    <button class="filter-btn active-occ" data-occ="all" onclick="filterOcc(this)">All</button>
+    <button class="filter-btn" data-occ="corporate" onclick="filterOcc(this)">Corporate</button>
+    <button class="filter-btn" data-occ="dating" onclick="filterOcc(this)">Dating</button>
+    <button class="filter-btn" data-occ="meetup" onclick="filterOcc(this)">Meetup</button>
+    <button class="filter-btn" data-occ="evening" onclick="filterOcc(this)">Evening</button>
+    <button class="filter-btn" data-occ="outdoor" onclick="filterOcc(this)">Outdoor</button>
+    <button class="filter-btn" data-occ="casual" onclick="filterOcc(this)">Casual</button>
+    <button class="filter-btn" data-occ="formal" onclick="filterOcc(this)">Formal</button>
+    <button class="filter-btn" data-occ="party" onclick="filterOcc(this)">Party</button>
+  </div>
+</div>
+
+<!-- CATALOGUE -->
+<div id="catalogue"></div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>Your Order</h2>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter"></div>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const products = [
+  // MEN
+  { code:'M1',  name:'MILLIONAIRE', cat:'M', inspired:'1 Million — Paco Rabanne', occasions:['dating','evening','party','meetup'] },
+  { code:'M2',  name:'GLAMOR',      cat:'M', inspired:'Allure Homme Sport — Chanel', occasions:['casual','meetup','outdoor','corporate'] },
+  { code:'M3',  name:'OCEANICA',    cat:'M', inspired:'Acqua di Gio — Giorgio Armani', occasions:['casual','outdoor','meetup','dating'] },
+  { code:'M6',  name:'BLUE HORIZON',cat:'M', inspired:'Bleu de Chanel', occasions:['corporate','formal','meetup','dating'] },
+  { code:'M8',  name:'PRIMO',       cat:'M', inspired:'CK One — Calvin Klein', occasions:['casual','meetup','outdoor'] },
+  { code:'M14', name:'MYTHIC',      cat:'M', inspired:'Legend — Mont Blanc', occasions:['corporate','formal','evening','dating'] },
+  { code:'M15', name:'AZURE',       cat:'M', inspired:'Polo Blue — Ralph Lauren', occasions:['casual','outdoor','meetup'] },
+  { code:'M16', name:'BOREALIS',    cat:'M', inspired:'Polo Sport — Ralph Lauren', occasions:['outdoor','casual','meetup'] },
+  { code:'M17', name:'PRIMEVAL',    cat:'M', inspired:'Sauvage — Christian Dior', occasions:['dating','evening','corporate','meetup','formal'] },
+  { code:'M21', name:'ARDEUR',      cat:'M', inspired:'Fahrenheit — Christian Dior', occasions:['formal','evening','dating'] },
+  { code:'M22', name:'TRIUMPH',     cat:'M', inspired:'212 VIP — Carolina Herrera', occasions:['party','evening','dating','meetup'] },
+  { code:'M24', name:'IMMORTAL',    cat:'M', inspired:'Invictus — Paco Rabanne', occasions:['party','dating','evening','meetup'] },
+  { code:'M25', name:'K.O.',        cat:'M', inspired:'Dolce K — Dolce & Gabbana', occasions:['casual','meetup','dating'] },
+  { code:'M30', name:'LAGOON',      cat:'M', inspired:'Cool Water — Davidoff', occasions:['outdoor','casual','meetup'] },
+  { code:'M37', name:'APEX',        cat:'M', inspired:'Platinum Egoïste — Chanel', occasions:['corporate','formal','evening','dating'] },
+  { code:'M68', name:'MAHARAJA',    cat:'M', inspired:'Pure XS Night — Paco Rabanne', occasions:['evening','party','dating','formal'] },
+  { code:'M72', name:'DEBONAIR',    cat:'M', inspired:'Happy for Men — Clinique', occasions:['casual','meetup','outdoor','corporate'] },
+  { code:'M103',name:'MISTRAL',     cat:'M', inspired:'Aventus — Creed', occasions:['corporate','formal','dating','meetup','evening'] },
+  { code:'M155',name:'INFINITE',    cat:'M', inspired:"L'Immensité — Louis Vuitton", occasions:['corporate','outdoor','casual','formal'] },
+
+  // WOMEN
+  { code:'F3',  name:'WILDFIRE',    cat:'F', inspired:'Bombshell — Victoria\'s Secret', occasions:['party','dating','evening'] },
+  { code:'F4',  name:'RADIANCE',    cat:'F', inspired:'Bright Crystal — Versace', occasions:['casual','meetup','dating','corporate'] },
+  { code:'F5',  name:'KARMA',       cat:'F', inspired:'Chance — Chanel', occasions:['casual','meetup','dating','corporate'] },
+  { code:'F8',  name:'PRINCESS',    cat:'F', inspired:'Good Girl — Carolina Herrera', occasions:['evening','party','dating','formal'] },
+  { code:'F9',  name:'BLOSSOM',     cat:'F', inspired:'Gucci Bloom — Gucci', occasions:['casual','meetup','dating','outdoor'] },
+  { code:'F10', name:'IMPULSE',     cat:'F', inspired:'Gucci Rush — Gucci', occasions:['party','evening','dating'] },
+  { code:'F11', name:'CARNAL',      cat:'F', inspired:"J'adore — Christian Dior", occasions:['formal','evening','dating','corporate'] },
+  { code:'F12', name:'NOCTURNE',    cat:'F', inspired:'La Nuit Trésor — Lancôme', occasions:['evening','party','dating'] },
+  { code:'F13', name:'LIBIDO',      cat:'F', inspired:'La Vie Est Belle — Lancôme', occasions:['dating','casual','meetup','evening'] },
+  { code:'F14', name:'HEIRESS',     cat:'F', inspired:'Lady Million — Paco Rabanne', occasions:['party','evening','dating','formal'] },
+  { code:'F15', name:'PARISIENNE',  cat:'F', inspired:'Mon Paris — YSL', occasions:['dating','evening','casual','meetup'] },
+  { code:'F18', name:'TRANQUIL',    cat:'F', inspired:'Weekend — Burberry', occasions:['casual','outdoor','meetup'] },
+  { code:'F19', name:'SPARK',       cat:'F', inspired:"Éclat d'Arpège — Lanvin", occasions:['casual','meetup','corporate'] },
+  { code:'F20', name:'CLOUD 9',     cat:'F', inspired:'Light Blue — Dolce & Gabbana', occasions:['casual','outdoor','dating','meetup'] },
+  { code:'F21', name:'AMIRAT',      cat:'F', inspired:'Omnia Amethyste — Bvlgari', occasions:['casual','meetup','dating'] },
+  { code:'F22', name:'SEÑORITA',    cat:'F', inspired:'Mademoiselle Coco — Chanel', occasions:['formal','corporate','dating','evening'] },
+  { code:'F26', name:'NYX',         cat:'F', inspired:'Black Opium — YSL', occasions:['evening','party','dating'] },
+  { code:'F72', name:'ILLICIT',     cat:'F', inspired:'Scandal — Jean Paul Gaultier', occasions:['party','evening','dating'] },
+  { code:'F93', name:'NECTAR',      cat:'F', inspired:'Burberry Her — Burberry', occasions:['casual','meetup','dating','outdoor'] },
+  { code:'F120',name:'CARESSE',     cat:'F', inspired:'Chloé — Chloé', occasions:['casual','meetup','dating','corporate'] },
+  { code:'F134',name:'SNOWFLAKE',   cat:'F', inspired:'Teint de Neige — Lorenzo Villoresi', occasions:['formal','evening','dating'] },
+
+  // UNISEX
+  { code:'U4',  name:'ONYX',        cat:'U', inspired:'Black XS L\'Excès — Paco Rabanne', occasions:['party','evening','dating','meetup'] },
+  { code:'U11', name:'CELESTE',     cat:'U', inspired:'Rouge 540 Baccarat — MFK', occasions:['formal','evening','dating','corporate'] },
+  { code:'U12', name:'SATIN',       cat:'U', inspired:'Musk Silk — Ajmal', occasions:['casual','meetup','dating','outdoor'] },
+  { code:'U177',name:'MAVERICK',    cat:'U', inspired:'Nishane Hacivat', occasions:['corporate','casual','meetup','outdoor','dating'] },
+
+  // SPECIAL CREATIONS
+  { code:'S1',  name:'NAUGHTY MUSK',cat:'S', inspired:'Special Creation', occasions:['dating','evening','party'] },
+  { code:'S2',  name:'OUD LA LA',   cat:'S', inspired:'Special Creation — Oud', occasions:['formal','evening','corporate','dating'] },
+  { code:'S4',  name:'WILD MIST',   cat:'S', inspired:'Special Creation', occasions:['outdoor','casual','meetup'] },
+  { code:'S5',  name:'NOMAD',       cat:'S', inspired:'Special Creation', occasions:['outdoor','casual','meetup','party'] },
+  { code:'S6',  name:'FRENCH IN DUBAI', cat:'S', inspired:'Special Creation — Oud/French', occasions:['formal','corporate','evening','dating'] },
+];
+
+const PRICE = 75;
+let cart = {};
+let activeCat = 'all';
+let activeOcc = 'all';
+
+// ─── RENDER CATALOGUE ────────────────────────────────────────────────────────
+function renderCatalogue() {
+  const catalogue = document.getElementById('catalogue');
+  catalogue.innerHTML = '';
+
+  const sections = [
+    { key:'M', label:'For Men', dotColor:'var(--men)' },
+    { key:'F', label:'For Women', dotColor:'var(--women)' },
+    { key:'U', label:'Unisex', dotColor:'var(--unisex)' },
+    { key:'S', label:'Special Creations', dotColor:'var(--special)' },
+  ];
+
+  sections.forEach(sec => {
+    if (activeCat !== 'all' && activeCat !== sec.key) return;
+
+    const filtered = products.filter(p => {
+      if (p.cat !== sec.key) return false;
+      if (activeOcc !== 'all' && !p.occasions.includes(activeOcc)) return false;
+      return true;
+    });
+
+    if (filtered.length === 0) return;
+
+    const section = document.createElement('div');
+    section.className = 'catalogue-section';
+
+    const catLabels = { M:'Men', F:'Women', U:'Unisex', S:'Special Creations' };
+    section.innerHTML = `
+      <div class="section-title">
+        <div class="dot" style="background:${sec.dotColor}"></div>
+        ${sec.label}
+        <span style="font-size:0.8rem;color:var(--text-dim);font-family:'Barlow',sans-serif;font-weight:300;">${filtered.length} fragrances</span>
+      </div>
+      <div class="product-grid" id="grid-${sec.key}"></div>
+    `;
+    catalogue.appendChild(section);
+
+    const grid = section.querySelector(`#grid-${sec.key}`);
+    filtered.forEach(p => {
+      grid.appendChild(createCard(p));
+    });
+  });
+
+  // No results check
+  if (catalogue.innerHTML === '') {
+    catalogue.innerHTML = `<div style="padding:0 40px 40px"><div class="no-results">No fragrances match this filter combination.</div></div>`;
+  }
+}
+
+function createCard(p) {
+  const div = document.createElement('div');
+  div.className = `product-card card-${p.cat}`;
+  div.id = `card-${p.code}`;
+
+  const inCart = cart[p.code];
+  const isSpecial = p.cat === 'S';
+
+  div.innerHTML = `
+    <div class="card-top">
+      <span class="product-code badge-${p.cat}">${p.code}</span>
+      <span class="product-price">AED ${PRICE}</span>
+    </div>
+    <div class="product-name">${p.name}</div>
+    <div class="product-inspired">Inspired by <span>${p.inspired}</span></div>
+    <div class="occasion-tags">
+      ${p.occasions.map(o => `<span class="occ-tag">${o}</span>`).join('')}
+    </div>
+    ${isSpecial ? `<div class="special-note">✦ Excluded from Buy 2 Get 1 offer</div>` : ''}
+    <button class="add-btn ${inCart ? 'in-cart' : ''}" onclick="addToCart('${p.code}')">
+      ${inCart ? `✓ In Cart (${inCart})` : '+ Add to Cart'}
+    </button>
+  `;
+  return div;
+}
+
+// ─── FILTERS ────────────────────────────────────────────────────────────────
+function filterCat(btn) {
+  document.querySelectorAll('[data-cat]').forEach(b => {
+    b.className = 'filter-btn';
+  });
+  activeCat = btn.dataset.cat;
+  btn.className = `filter-btn active-cat-${activeCat}`;
+  renderCatalogue();
+}
+
+function filterOcc(btn) {
+  document.querySelectorAll('[data-occ]').forEach(b => {
+    b.className = 'filter-btn';
+  });
+  activeOcc = btn.dataset.occ;
+  btn.classList.add('active-occ');
+  renderCatalogue();
+}
+
+// ─── CART ────────────────────────────────────────────────────────────────────
+function addToCart(code) {
+  cart[code] = (cart[code] || 0) + 1;
+  updateCartUI();
+  renderCatalogue();
+}
+
+function removeFromCart(code) {
+  delete cart[code];
+  updateCartUI();
+  renderCatalogue();
+}
+
+function changeQty(code, delta) {
+  if (!cart[code]) return;
+  cart[code] += delta;
+  if (cart[code] <= 0) {
+    delete cart[code];
+  }
+  updateCartUI();
+  renderCatalogue();
+}
+
+function calcOrder() {
+  // Separate eligible (non-special) from special
+  let eligible = [];
+  let specials = [];
+  Object.entries(cart).forEach(([code, qty]) => {
+    const p = products.find(x => x.code === code);
+    if (!p) return;
+    for (let i = 0; i < qty; i++) {
+      if (p.cat === 'S') specials.push(p);
+      else eligible.push(p);
+    }
+  });
+
+  // Buy 2 get 1 free: every group of 3, 1 is free (cheapest = all same price)
+  const freeCount = Math.floor(eligible.length / 3);
+  const paidEligible = eligible.length - freeCount;
+  const totalEligible = paidEligible * PRICE;
+  const totalSpecial = specials.length * PRICE;
+  const savings = freeCount * PRICE;
+  const total = totalEligible + totalSpecial;
+  const totalItems = eligible.length + specials.length;
+
+  return { eligible, specials, freeCount, paidEligible, totalEligible, totalSpecial, savings, total, totalItems };
+}
+
+function updateCartUI() {
+  const keys = Object.keys(cart);
+  const totalItems = Object.values(cart).reduce((a, b) => a + b, 0);
+  document.getElementById('cartCount').textContent = totalItems;
+
+  const { freeCount, savings, total, totalItems: tItems } = calcOrder();
+
+  const itemsEl = document.getElementById('cartItems');
+  const footerEl = document.getElementById('cartFooter');
+
+  if (keys.length === 0) {
+    itemsEl.innerHTML = `
+      <div class="cart-empty">
+        <p>Your cart is empty</p>
+        <small>Add fragrances to get started</small>
+      </div>`;
+    footerEl.innerHTML = '';
+    return;
+  }
+
+  itemsEl.innerHTML = keys.map(code => {
+    const p = products.find(x => x.code === code);
+    if (!p) return '';
+    const qty = cart[code];
+    const lineTotal = qty * PRICE;
+    return `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${p.name}</div>
+          <div class="cart-item-sub">${p.code} · ${p.inspired}</div>
+          ${p.cat !== 'S' && freeCount > 0 ? `<div class="cart-item-free">May include free bottle(s)</div>` : ''}
+        </div>
+        <div class="cart-item-right">
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty('${code}',-1)">−</button>
+            <span class="qty-num">${qty}</span>
+            <button class="qty-btn" onclick="changeQty('${code}',1)">+</button>
+          </div>
+          <div class="cart-item-price">AED ${lineTotal}</div>
+          <button class="remove-item" onclick="removeFromCart('${code}')">✕</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  const offerHtml = freeCount > 0
+    ? `<div class="offer-notice">🎁 <strong>${freeCount} free bottle${freeCount > 1 ? 's' : ''} applied</strong> — Buy 2 Get 1 Free offer active</div>`
+    : tItems >= 2 ? `<div class="offer-notice">➕ Add <strong>${3 - (tItems % 3 === 0 ? 3 : tItems % 3)} more eligible item${3 - (tItems % 3 === 0 ? 3 : tItems % 3) > 1 ? 's' : ''}</strong> to unlock your next free bottle</div>` : '';
+
+  footerEl.innerHTML = `
+    ${offerHtml}
+    <div class="cart-summary">
+      <div class="summary-row"><span>Items</span><span>${tItems}</span></div>
+      <div class="summary-row"><span>Subtotal</span><span>AED ${tItems * PRICE}</span></div>
+      ${savings > 0 ? `<div class="summary-row savings"><span>Buy 2 Get 1 Savings</span><span>−AED ${savings}</span></div>` : ''}
+      <div class="summary-row total"><span>Total</span><span>AED ${total}</span></div>
+    </div>
+    <button class="whatsapp-btn" onclick="sendWhatsApp()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Order via WhatsApp
+    </button>
+  `;
+}
+
+// ─── WHATSAPP ────────────────────────────────────────────────────────────────
+function sendWhatsApp() {
+  const { freeCount, savings, total } = calcOrder();
+  const keys = Object.keys(cart);
+  if (keys.length === 0) return;
+
+  let lines = ['🌟 *SCENT CONNECTION DXB — ORDER*', ''];
+  lines.push('*Items:*');
+  keys.forEach(code => {
+    const p = products.find(x => x.code === code);
+    if (!p) return;
+    lines.push(`• ${p.code} ${p.name} × ${cart[code]} = AED ${cart[code] * PRICE}`);
+  });
+
+  lines.push('');
+  if (freeCount > 0) {
+    lines.push(`🎁 *Buy 2 Get 1 Free Applied:* ${freeCount} bottle${freeCount > 1 ? 's' : ''} free`);
+    lines.push(`💰 *Savings:* AED ${savings}`);
+  }
+  lines.push(`✅ *Total Payable: AED ${total}*`);
+  lines.push('');
+  lines.push('Please confirm availability and payment details. Thank you!');
+
+  const msg = encodeURIComponent(lines.join('\n'));
+  window.open(`https://wa.me/971556469921?text=${msg}`, '_blank');
+}
+
+// ─── CART TOGGLE ────────────────────────────────────────────────────────────
+function toggleCart() {
+  const panel = document.getElementById('cartPanel');
+  const overlay = document.getElementById('cartOverlay');
+  panel.classList.toggle('open');
+  overlay.classList.toggle('open');
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+renderCatalogue();
+</script>
+</body>
+</html>
